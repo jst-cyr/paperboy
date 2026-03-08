@@ -76,3 +76,6 @@ DerivedDataCache/*
 
 # Local environment check report (machine-specific)
 requirements-report.md
+
+# MCP config may contain API keys (keep local only)
+.cursor/mcp.json
