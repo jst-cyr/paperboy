@@ -1,5 +1,13 @@
 # Bike drivable setup (VibeUE runbook)
 
+## Status: Enhanced Input — one manual step
+
+**Done via VibeUE MCP:** Input Actions **IA_MoveForward** and **IA_Turn** (Axis1D) at `/Game/Input/`. Input Mapping Context **IMC_Bike** at `/Game/Input/IMC_Bike` with arrow keys: IA_MoveForward ← Up (1.0), Down (-1.0 via Negate); IA_Turn ← Right (1.0), Left (-1.0 via Negate). In **BP_BikePawn** (`/Game/Blueprints/BP_BikePawn`): Enhanced Input Action nodes for IA_MoveForward and IA_Turn wired to **Add Movement Input** and **Add Controller Yaw Input** (Ongoing → exec, ActionValue → ScaleValue/Val). BeginPlay has **Get Player Controller** (Player Index 0) and an **Add Mapping Context** node; the “Get Enhanced Input Local Player Subsystem” node could not be added programmatically.
+
+**You do this once:** Open **BP_BikePawn** → **Event Graph**. From the **Get Player Controller** node’s **Return Value** pin, drag and add **Get Enhanced Input Local Player Subsystem**. From that node’s return value, drag and add **Add Mapping Context**. On **Add Mapping Context**: set **Mapping Context** = `IMC_Bike` (asset `/Game/Input/IMC_Bike`), **Priority** = `0`. Connect **Event BeginPlay** (then) → **Add Mapping Context** (execute). Compile and Save. Then **Play** — drive with arrow keys. No legacy axis mappings are used; the project has no `Config/DefaultInput.ini` to remove.
+
+---
+
 Use this runbook to make the downloaded bike asset drivable with arrow keys. Run steps **in order**. Use VibeUE MCP in Cursor when available; otherwise use the Unreal Editor Python console fallbacks below.
 
 **Note:** If the agent reported that VibeUE MCP tools were not available in this session, run these steps yourself in Cursor (with Unreal open and VibeUE MCP connected) or use the Python/manual fallbacks in each section.
@@ -76,7 +84,7 @@ for asset_data in results:
 
 ---
 
-## 3. Add axis input mappings (arrow keys)
+## 3. Add Enhanced Input (arrow keys)
 
 ### Via VibeUE MCP
 
@@ -88,7 +96,9 @@ for asset_data in results:
    - **MoveForward**: Up = 1.0, Down = -1.0
    - **MoveRight**: Right = 1.0, Left = -1.0
 
-### Python fallback (Editor or `execute_python_code`)
+The project now uses **Enhanced Input** (see Status). Input Actions: **IA_MoveForward**, **IA_Turn** at `/Game/Input/`. **IMC_Bike** at `/Game/Input/IMC_Bike`. No legacy `DefaultInput.ini` in this project.
+
+### Python fallback (legacy only) (Editor or `execute_python_code`)
 
 ```python
 import unreal
@@ -122,7 +132,7 @@ Then set **Default Pawn Class** (step 5) to `BP_BikePawn` and implement input in
 
 ---
 
-## 4. Event Graph: MoveForward / MoveRight → movement and yaw
+## 4. Event Graph: Enhanced Input → movement and yaw
 
 ### Via VibeUE MCP
 
@@ -182,8 +192,8 @@ if editor_subsystem:
 |------|------------|--------|
 | 1 | Search assets for "bike"/"bicycle" (MCP or Python) | **Bike path** (e.g. `/Game/.../SM_Bike`) |
 | 2 | Create `BP_BikePawn` (Pawn), add Floating Pawn Movement + Static Mesh (bike), compile | **BP_BikePawn** at `/Game/Blueprints/` |
-| 3 | Add axis mappings MoveForward (Up/Down) and MoveRight (Left/Right) | Arrow keys mapped |
-| 4 | In BP_BikePawn Event Graph: MoveForward → Add Movement Input; MoveRight → Add Movement Input + Add Controller Yaw Input | Bike moves and turns |
+| 3 | Enhanced Input: IA_MoveForward, IA_Turn, IMC_Bike at /Game/Input/ (arrow keys) | Arrow keys mapped |
+| 4 | In BP_BikePawn Event Graph: IA_MoveForward/IA_Turn (Ongoing, ActionValue) → Add Movement Input / Add Controller Yaw Input; BeginPlay: add Get Enhanced Input Local Player Subsystem + Add Mapping Context (IMC_Bike) | Bike moves and turns |
 | 5 | Set Default Pawn Class to BP_BikePawn | Play possesses the bike |
 
 **If API key is rejected:** Ensure `.cursor/mcp.json` has the correct `Authorization:Bearer YOUR_KEY` and that the key is valid at [vibeue.com](https://vibeue.com). Do not commit a real key.
