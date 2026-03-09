@@ -17,3 +17,6 @@ Use that file for:
 The VibeUE MCP server must be running (Unreal Editor open with the Paperboy project and VibeUE enabled). MCP is configured in **`.cursor/mcp.json`**; the server URL must match the protocol (http/https) shown in VibeUE settings.
 
 **API key:** For the agent to run VibeUE tools (e.g. create Blueprints, search assets), a valid API key is required. Add it to **`.cursor/mcp.json`** by appending two args to the VibeUE server's `args` array: `"--header"` and `"Authorization:Bearer YOUR_VIBEUE_API_KEY"`. Get a key at [vibeue.com](https://vibeue.com). Do not commit a real key to the repo; use a placeholder or env reference if the config is shared.
+
+## Guidelines
+- For UE5 player input, use Enhanced Input (Input Actions and Mapping Contexts). Do not use legacy axis/action mappings unless the project already relies on them
