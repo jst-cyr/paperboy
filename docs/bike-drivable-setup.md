@@ -1,5 +1,11 @@
 # Bike drivable setup (VibeUE runbook)
 
+## Status: DefaultPawn option (no manual steps)
+
+**BP_BikeDefaultPawn** at `/Game/Blueprints/BP_BikeDefaultPawn`: parent **DefaultPawn**, bike mesh (Mini_bicycle) attached, collision sphere hidden. **Default Pawn Class** on GM_Paperboy is set to **BP_BikeDefaultPawn**. Legacy axis mappings (MoveForward, MoveRight) with **WASD and arrow keys** are in DefaultInput.ini. **No manual steps** — press **Play** and move with **WASD or arrow keys**. Movement is DefaultPawn’s built-in (fly-style in view direction). For bike-style “forward + yaw” steering, use the Enhanced Input setup below or a custom Pawn.
+
+---
+
 ## Status: Enhanced Input — one manual step
 
 **Done via VibeUE MCP:** Input Actions **IA_MoveForward** and **IA_Turn** (Axis1D) at `/Game/Input/`. Input Mapping Context **IMC_Bike** at `/Game/Input/IMC_Bike` with arrow keys: IA_MoveForward ← Up (1.0), Down (-1.0 via Negate); IA_Turn ← Right (1.0), Left (-1.0 via Negate). In **BP_BikePawn** (`/Game/Blueprints/BP_BikePawn`): Enhanced Input Action nodes for IA_MoveForward and IA_Turn wired to **Add Movement Input** and **Add Controller Yaw Input** (Ongoing → exec, ActionValue → ScaleValue/Val). BeginPlay has **Get Player Controller** (Player Index 0) and an **Add Mapping Context** node; the “Get Enhanced Input Local Player Subsystem” node could not be added programmatically.
