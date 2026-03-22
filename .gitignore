@@ -71,6 +71,7 @@ Build/*/**
 # Paperboy Unreal project — downloaded marketplace / asset packs (large; reinstall from store)
 Paperboy/Content/Fab/
 Paperboy/Content/CozyNature/
+Paperboy/Content/StylizedTownSquare/
 
 # Local environment check report (machine-specific)
 requirements-report.md
