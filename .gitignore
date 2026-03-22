@@ -72,6 +72,7 @@ Build/*/**
 Paperboy/Content/Fab/
 Paperboy/Content/CozyNature/
 Paperboy/Content/StylizedTownSquare/
+Paperboy/Content/UnrealDrive_CitySample/
 
 # Local environment check report (machine-specific)
 requirements-report.md
