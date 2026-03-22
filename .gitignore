@@ -68,8 +68,9 @@ Build/*/**
 **/Intermediate/
 **/DerivedDataCache/
 
-# Paperboy Unreal project — FAB marketplace packs (large; re-add from FAB when needed)
+# Paperboy Unreal project — downloaded marketplace / asset packs (large; reinstall from store)
 Paperboy/Content/Fab/
+Paperboy/Content/CozyNature/
 
 # Local environment check report (machine-specific)
 requirements-report.md
