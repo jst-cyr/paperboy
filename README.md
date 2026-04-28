@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/jst-cyr-paperboy-badge.png)](https://mseep.ai/app/jst-cyr-paperboy)
+
 # paperboy
 An attempt to learn how to build a game with Unreal Engine and VibeUE.
 
